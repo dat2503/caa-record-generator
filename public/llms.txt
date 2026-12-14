@@ -1,0 +1,7 @@
+# CAA Record Generator
+
+> Browser-only DNS policy generator. No domain lookup or publishing.
+
+- [Generate issue, issuewild and iodef records](https://caa-record-generator.pages.dev/)
+- [Source](https://github.com/dat2503/caa-record-generator)
+- [CAA specification](https://www.rfc-editor.org/rfc/rfc8659.html)

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free CAA Record Generator for DNS | Valoire Tools</title>
+<meta name="description" content="Generate CAA DNS records for certificate issuers, wildcard policies and incident reports. Copy BIND zone lines or DNS provider fields in your browser.">
+<link rel="canonical" href="https://caa-record-generator.pages.dev/">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<header><strong><b>✳</b> VALOIRE <span>/ DNS TOOLS</span></strong><a href="https://tools.valoire.studio/website-security-audit">Website security audit ↗</a></header>
+<main>
+<h1>CAA record generator</h1>
+<p>Choose which certificate authorities can issue TLS certificates for your domain.</p>
+<div class="layout">
+<form autocomplete="off">
+<h2>Issuance policy</h2>
+<div class="fields">
+<label>DNS zone<input id="zone" value="example.com" spellcheck="false"></label>
+<label>Host<input id="host" value="@"></label>
+<label>TTL (sec)<input id="ttl" inputmode="numeric" value="3600"></label>
+</div>
+<small>Use @ for the root or a relative name like shop. Use ASCII or punycode.</small>
+<label>Standard certificates · issue<select id="regular"><option value="allow">Allow selected issuers</option><option value="deny">Block all standard issuance</option></select></label>
+<fieldset id="issuers"><legend>Standard issuers</legend></fieldset>
+<label>Wildcard certificates · issuewild<select id="wildcard"><option value="inherit">Follow standard policy</option><option value="deny">Block wildcard issuance</option><option value="allow">Choose separate issuers</option></select></label>
+<fieldset id="wildIssuers" hidden><legend>Wildcard issuers</legend></fieldset>
+<label>Incident reports · iodef <span>(optional)</span><input id="report" placeholder="mailto:security@example.com" spellcheck="false"></label>
+<small>Use mailto: or https://. This address will be public. Reports are voluntary.</small>
+</form>
+<section>
+<div class="panel">
+<div class="bar"><h2>DNS records</h2><span id="count"></span></div>
+<div class="tabs"><button id="bind" aria-pressed="true">Zone file</button><button id="provider" aria-pressed="false">Provider fields</button></div>
+<pre id="result"></pre>
+<p id="hint"></p>
+<button id="copy">Copy records</button>
+<div role="status" id="status"></div>
+</div>
+<aside><strong>Before publishing</strong>
+<p id="effect"></p>
+Check your host, CDN and renewal issuers first. A missing CA can break renewals. Compare all existing CAA records at this name, including any provider-managed entries. Never add CAA beside a CNAME.</aside>
+<p class="local">Generated locally · No lookups or DNS changes</p>
+</section>
+</div>
+<article>
+<h2>How CAA affects issuance</h2>
+<p><code>issue</code> allows each listed CA. Multiple entries add permissions. A lone <code>";"</code> blocks issuance for that policy, but cannot cancel another allowed issuer. For a complete block, block standard issuance and let wildcards follow it.</p>
+<p><code>issuewild</code> replaces the standard policy for wildcard requests only. To control *.example.com, set the policy at example.com. The closest applicable CAA set wins. A child set, even one containing only <code>iodef</code>, can replace inherited restrictions.</p>
+<p>CAA does not revoke existing certificates. Confirm each identifier and any required parameters with your CA. This tool uses flags 0 and simple issuer domains. After publishing, check authoritative DNS with <code>dig example.com CAA</code> using your actual host and allow for cached answers before renewing.</p>
+<a href="https://www.rfc-editor.org/rfc/rfc8659.html">RFC 8659</a> · <a href="https://letsencrypt.org/docs/caa/">Let's Encrypt guide</a> · <a href="https://developers.cloudflare.com/ssl/edge-certificates/caa-records/">Cloudflare CAA guidance</a>
+</article>
+</main>
+<footer><a href="https://tools.valoire.studio/website-security-audit">Audit your website ↗</a><a href="https://api.valoire.studio">Valoire API ↗</a></footer>
+</body></html>
+
